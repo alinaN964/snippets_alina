@@ -1,36 +1,24 @@
-# Snippets API (Django REST framework)
+# Snippets API
 
-Учебный REST API проект для создания, хранения и подсветки фрагментов кода (сниппетов) на базе Django и Django REST framework.
+Учебный REST API для хранения фрагментов кода. Django хранит пользователей и записи, Django REST framework принимает запросы и выдаёт JSON, а Pygments создаёт HTML с подсветкой синтаксиса.
 
-## Запуск проекта
+## Запуск
 
-1. Активировать виртуальное окружение и установить зависимости:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Применить миграции (при необходимости) и запустить сервер разработки:
-   ```bash
-   cd tutorial
-   python manage.py migrate
-   python manage.py runserver
-   ```
-3. Адреса в браузере:
-   - API Root: http://127.0.0.1:8000/api/
-   - Список сниппетов: http://127.0.0.1:8000/api/snippets/
-   - Пользователи: http://127.0.0.1:8000/api/users/
-   - Панель администратора: http://127.0.0.1:8000/admin/
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+cd tutorial
+..\.venv\Scripts\python.exe manage.py migrate
+..\.venv\Scripts\python.exe seed_data.py
+..\.venv\Scripts\python.exe manage.py runserver
+```
 
-## Тестовые учетные записи
+После запуска откройте http://127.0.0.1:8000/api/. Оттуда доступны `/api/snippets/` и `/api/users/`. HTML-подсветка записи с id 1: `/api/snippets/1/highlight/`. Вход в Browsable API: `/api-auth/login/`; Django Admin: `/admin/`.
 
-- Администратор: `admin` / `admin`
-- Пользователь 1: `alina` / `alina123`
-- Пользователь 2: `ivan` / `ivan123`
+База SQLite не публикуется. Команда `migrate` создаёт пустую базу, а `seed_data.py` добавляет учебные записи и три демонстрационных аккаунта: `admin/admin`, `alina/alina123`, `ivan/ivan123`. Скрипт повторно задаёт этим пользователям пароли, поэтому он предназначен только для локального показа, не для рабочего сервера.
 
-## Тестирование
+## Что проверить
 
-- Автотесты Django / DRF:
-  ```bash
-  cd tutorial
-  python manage.py test
-  ```
-- В папке `postman/` находятся коллекция запросов с автотестами (`Snippets_API.postman_collection.json`), файлы окружений и `snippets_data.json` для Collection Runner.
+Анонимный пользователь читает список и отдельный сниппет, но не может его изменить. Вошедший пользователь создаёт запись; владелец может её редактировать и удалять. Чужую запись изменить нельзя. Список разбит на страницы по 10 элементов. Код прав находится в `snippets/permissions.py`, представления — в `snippets/views.py`, сериализаторы — в `snippets/serializers.py`. Маршруты создаёт `DefaultRouter`.
+
+Автотесты: из папки `tutorial` выполните `..\.venv\Scripts\python.exe manage.py test` (семь тестов). В `postman/` лежат коллекция запросов и окружения для ручной проверки. В `materials/` — отчёт, инструкция по развёртыванию и подробная теория для защиты в Markdown и DOCX.
