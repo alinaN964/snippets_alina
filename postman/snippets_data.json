@@ -1,0 +1,17 @@
+[
+  {
+    "snippetTitle": "Fibonacci (Python)",
+    "snippetCode": "def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+    "snippetLanguage": "python"
+  },
+  {
+    "snippetTitle": "Fetch JSON (JavaScript)",
+    "snippetCode": "async function loadSnippets() {\n  const res = await fetch('/api/snippets/');\n  return await res.json();\n}",
+    "snippetLanguage": "javascript"
+  },
+  {
+    "snippetTitle": "Select Top Users (SQL)",
+    "snippetCode": "SELECT id, username FROM auth_user ORDER BY id LIMIT 10;",
+    "snippetLanguage": "sql"
+  }
+]
